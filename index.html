@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня «Аромат»</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <h1>☕ Кофейня «Аромат»</h1>
+            <nav>
+                <a href="#menu">Меню</a>
+                <a href="#order">Заказ</a>
+                <a href="#admin">Админ</a>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="menu">
+            <h2>Наше меню</h2>
+            <div class="filters" id="filters"></div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <section id="order">
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+            </div>
+            <form id="orderForm">
+                <input type="text" id="customerName" placeholder="Ваше имя" required>
+                <input type="tel" id="customerPhone" placeholder="Телефон" required>
+                <button type="submit">Оформить заказ</button>
+            </form>
+        </section>
+
+        <section id="admin">
+            <h2>Админ-панель</h2>
+            <div id="ordersList"></div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

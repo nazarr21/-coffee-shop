@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кофейня «Аромат»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>☕ Кофейня «Аромат»</h1>
+      <nav>
+        <a href="#" id="navMenu">Меню</a>
+        <a href="#" id="navOrders">Заказы</a>
+        <a href="#" id="navAdmin">Админ</a>
+      </nav>
+      <div class="cart-icon" id="cartIcon">🛒 <span id="cartCount">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginSection">
+      <h2>Вход</h2>
+      <form id="loginForm">
+        <input id="login" placeholder="Логин" required>
+        <input id="password" type="password" placeholder="Пароль" required>
+        <button type="submit" id="loginBtn">Войти</button>
+      </form>
+      <p id="userInfo"></p>
+    </section>
+
+    <section id="menu">
+      <h2>Меню</h2>
+      <div class="filters" id="filters"></div>
+      <div class="toolbar">
+        <input id="search" placeholder="Поиск...">
+        <select id="sort">
+          <option value="name_asc">Имя ↑</option>
+          <option value="name_desc">Имя ↓</option>
+          <option value="price_asc">Цена ↑</option>
+          <option value="price_desc">Цена ↓</option>
+          <option value="newest">Новинки</option>
+        </select>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="order">
+      <h2>Корзина</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total"><strong>Итого: <span id="cartTotal">0</span> ₽</strong></div>
+      <button id="checkoutBtn">Оформить заказ</button>
+    </section>
+
+    <section id="admin">
+      <h2>Админ-панель</h2>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

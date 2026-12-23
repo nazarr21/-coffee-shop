@@ -2,7 +2,7 @@ const { db, createUser, addProduct } = require('./db');
 
 // демо-пользователи (пароли хэшируются bcrypt)
 const existing = db.prepare('SELECT login FROM users').all().map(r => r.login);
-if (!existing.includes('admin'))   createUser({ login: 'admin',   password: 'admin123',   full_name: 'Администратор', role: 'admin' });
+if (!existing.includes('admin'))   createUser({ login: 'admin',   password: '123',   full_name: 'Администратор', role: 'admin' });
 if (!existing.includes('manager')) createUser({ login: 'manager', password: 'manager123', full_name: 'Менеджер',      role: 'manager' });
 if (!existing.includes('user'))    createUser({ login: 'user',    password: 'user123',    full_name: 'Иван Покупатель', phone: '+79000000003', role: 'customer' });
 

@@ -7,48 +7,159 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Модальное окно авторизации и регистрации -->
+    <div id="authModal" class="role-modal">
+        <div class="role-modal-box">
+            <h2>☕ Кофейня «Аромат»</h2>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="userLogin">Вход</button>
+                <button type="button" class="auth-tab" data-tab="userRegister">Регистрация</button>
+                <button type="button" class="auth-tab" data-tab="adminLogin">Админ</button>
+            </div>
+
+            <!-- Вход для покупателя -->
+            <form id="userLoginForm" class="auth-form">
+                <input type="text" id="loginUser" placeholder="Логин" required>
+                <input type="password" id="passUser" placeholder="Пароль" required>
+                <button type="submit" class="role-btn">Войти как покупатель</button>
+            </form>
+
+            <!-- Регистрация покупателя -->
+            <form id="userRegisterForm" class="auth-form" style="display: none;">
+                <input type="text" id="regLogin" placeholder="Придумайте логин" required>
+                <input type="password" id="regPass" placeholder="Придумайте пароль" required>
+                <input type="text" id="regFullName" placeholder="Ваше имя (ФИО)" required>
+                <input type="tel" id="regPhone" placeholder="Телефон" required>
+                <button type="submit" class="role-btn">Зарегистрироваться</button>
+            </form>
+
+            <!-- Отдельный вход для администратора -->
+            <form id="adminLoginForm" class="auth-form" style="display: none;">
+                <input type="text" id="loginAdmin" placeholder="Логин админа (admin)" required>
+                <input type="password" id="passAdmin" placeholder="Пароль (admin123)" required>
+                <button type="submit" class="role-btn admin">Войти в админ-панель</button>
+            </form>
+        </div>
+    </div>
+
     <header>
         <div class="container header-inner">
             <h1>☕ Кофейня «Аромат»</h1>
-            <nav>
+
+            <nav id="userNav">
                 <a href="#menu">Меню</a>
-                <a href="#order">Заказ</a>
-                <a href="#admin">Админ</a>
+                <a href="#order">Корзина</a>
             </nav>
-            <div class="cart-icon" id="cartIcon">
-                🛒 <span id="cartCount">0</span>
+
+            <nav id="adminNav" style="display: none;">
+                <a href="#" data-admin-tab="tabUsers" class="admin-nav-link active">Пользователи</a>
+                <a href="#" data-admin-tab="tabProducts" class="admin-nav-link">Меню / Товары</a>
+                <a href="#" data-admin-tab="tabOrders" class="admin-nav-link">Заказы</a>
+                <a href="#" data-admin-tab="tabCarts" class="admin-nav-link">Корзины</a>
+                <a href="#" data-admin-tab="tabAudit" class="admin-nav-link">Журнал (Audit)</a>
+            </nav>
+
+            <div class="header-actions">
+                <span id="currentUserBadge" class="user-badge"></span>
+                <button id="logoutBtn" class="switch-role-btn">Выйти</button>
+                <div class="cart-icon" id="cartIcon">🛒 <span id="cartCount">0</span></div>
             </div>
         </div>
     </header>
 
     <main class="container">
-        <section id="menu">
-            <h2>Наше меню</h2>
-            <div class="filters" id="filters"></div>
-            <div class="menu-grid" id="menuGrid"></div>
-        </section>
+        <!-- ПАНЕЛЬ ПОКУПАТЕЛЯ -->
+        <div id="userView" style="display: none;">
+            <section id="menu">
+                <h2>Наше меню</h2>
+                <div class="filters" id="filters"></div>
+                <div class="menu-grid" id="menuGrid"></div>
+            </section>
 
-        <section id="order">
-            <h2>Корзина</h2>
-            <div id="cartItems"></div>
-            <div class="cart-total">
-                <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+            <section id="order">
+                <h2>Корзина</h2>
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+                </div>
+                <form id="orderForm">
+                    <input type="text" id="customerName" placeholder="Ваше имя" required>
+                    <input type="tel" id="customerPhone" placeholder="Телефон" required>
+                    <button type="submit">Оформить заказ</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- ПАНЕЛЬ АДМИНИСТРАТОРА (ПОЛНОЕ РЕДАКТИРОВАНИЕ ВСЕГО) -->
+        <div id="adminView" style="display: none;">
+            <div class="admin-tabs-bar">
+                <button class="admin-tab-btn active" data-admin-tab="tabUsers">👥 Пользователи</button>
+                <button class="admin-tab-btn" data-admin-tab="tabProducts">☕ Товары и категории</button>
+                <button class="admin-tab-btn" data-admin-tab="tabOrders">📦 Заказы</button>
+                <button class="admin-tab-btn" data-admin-tab="tabCarts">🛒 Корзины юзеров</button>
+                <button class="admin-tab-btn" data-admin-tab="tabAudit">📜 Журнал действий</button>
             </div>
-            <form id="orderForm">
-                <input type="text" id="customerName" placeholder="Ваше имя" required>
-                <input type="tel" id="customerPhone" placeholder="Телефон" required>
-                <button type="submit">Оформить заказ</button>
-            </form>
-        </section>
 
-        <section id="admin">
-            <h2>Админ-панель</h2>
-            <div id="ordersList"></div>
-        </section>
+            <!-- 1. ПОЛЬЗОВАТЕЛИ -->
+            <section id="tabUsers" class="admin-panel-tab">
+                <div class="admin-header">
+                    <h2>Управление пользователями</h2>
+                    <button id="btnNewUser" class="add-btn">+ Создать пользователя</button>
+                </div>
+                <div id="usersList"></div>
+            </section>
+
+            <!-- 2. ТОВАРЫ И КАТЕГОРИИ -->
+            <section id="tabProducts" class="admin-panel-tab" style="display: none;">
+                <div class="admin-header">
+                    <h2>Управление меню и товарами</h2>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button id="btnAddCategory" class="switch-role-btn" style="color:#3e2723; border-color:#6f4e37;">+ Категория</button>
+                        <button id="btnNewProduct" class="add-btn">+ Добавить товар</button>
+                    </div>
+                </div>
+                <div id="adminProductsList" class="menu-grid"></div>
+            </section>
+
+            <!-- 3. ЗАКАЗЫ -->
+            <section id="tabOrders" class="admin-panel-tab" style="display: none;">
+                <div class="admin-header">
+                    <h2>Управление заказами</h2>
+                    <button id="clearOrdersBtn" class="danger-btn">Очистить все заказы</button>
+                </div>
+                <div id="ordersList"></div>
+            </section>
+
+            <!-- 4. КОРЗИНЫ ПОЛЬЗОВАТЕЛЕЙ -->
+            <section id="tabCarts" class="admin-panel-tab" style="display: none;">
+                <div class="admin-header">
+                    <h2>Активные корзины пользователей (cart_items)</h2>
+                    <button id="btnAddCartItemAdmin" class="add-btn">+ Добавить в корзину юзера</button>
+                </div>
+                <div id="adminCartsList"></div>
+            </section>
+
+            <!-- 5. ЖУРНАЛ AUDIT_LOG -->
+            <section id="tabAudit" class="admin-panel-tab" style="display: none;">
+                <div class="admin-header">
+                    <h2>Журнал аудита (audit_log)</h2>
+                    <button id="clearAuditBtn" class="danger-btn">Очистить журнал</button>
+                </div>
+                <div id="auditLogList"></div>
+            </section>
+        </div>
     </main>
 
-    <div id="toast" class="toast"></div>
+    <!-- Универсальное модальное окно для редактирования в админке -->
+    <div id="adminEditModal" class="role-modal" style="display: none;">
+        <div class="role-modal-box" style="max-width: 460px; text-align: left;">
+            <h3 id="adminModalTitle" style="margin-bottom: 15px; color: #3e2723;">Редактирование</h3>
+            <form id="adminModalForm" class="auth-form"></form>
+        </div>
+    </div>
 
+    <div id="toast" class="toast"></div>
     <script src="app.js"></script>
 </body>
 </html>
